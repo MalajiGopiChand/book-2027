@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Bethel Kids • Full book</title>
+<style>body{background:#fffcf6;color:#352851;font:18px system-ui;text-align:center;margin:0}header{padding:15px}a{color:#7041c4;font-weight:bold;margin:0 12px}iframe{width:100%;height:88vh;border:0}</style>
+<header><a href="index.html">Bethel Kids</a><a id="save" download="Bethel_Church_2027_Storybook.pdf" hidden>Download PDF</a></header>
+<p id="status">Opening the full book…</p>
+<script>
+const msg=document.querySelector('#status'),save=document.querySelector('#save')
+let n=0
+Promise.all(Array.from({length:11},async(_,i)=>{
+ const r=await fetch('book/part'+String(i).padStart(2,'0'))
+ if(!r.ok)throw Error()
+ const part=await r.arrayBuffer()
+ msg.textContent='Opening the full book… '+(++n)+' / 11'
+ return part
+})).then(parts=>{
+ const pdf=new Blob(parts,{type:'application/pdf'})
+ if(pdf.size!==25841545)throw Error()
+ save.href=URL.createObjectURL(pdf);save.hidden=false;msg.hidden=true
+ const frame=document.createElement('iframe');frame.title='Bethel Church 2027';frame.src=save.href;document.body.append(frame)
+}).catch(()=>{msg.textContent='The book could not load. Please reload the page.'})
+</script></html>
