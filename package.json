@@ -1,0 +1,1 @@
+{"private":true,"dependencies":{"react":"19.2.3","react-dom":"19.2.3","three":"0.180.0","esbuild":"0.25.12"},"scripts":{"build":"esbuild theater.jsx --bundle --minify --outfile=dist/theater.js"}}
